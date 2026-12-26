@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy 1st Monthsary, My Langlang ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#fff8f5,#fbdce5);color:#78394d;font-family:Georgia,serif;min-height:100vh;text-align:center}
+main{position:relative;z-index:1;max-width:650px;margin:auto;padding:65px 22px 50px}
+small{letter-spacing:4px;text-transform:uppercase}
+h1{font-size:clamp(42px,9vw,72px);font-weight:normal;margin:20px 0 12px;line-height:1.05}
+p{line-height:1.8;font-size:18px}
+button{cursor:pointer;border:0;font:inherit;color:white;background:#b74d70;border-radius:40px;padding:14px 26px;box-shadow:0 6px 20px #b74d7033}
+button:focus-visible{outline:3px solid #78394d;outline-offset:5px}
+.envelope{position:relative;display:block;margin:48px auto 25px;width:240px;height:150px;background:#e9a1b5;border-radius:8px;box-shadow:0 15px 35px #a74d7040;padding:0;transition:transform .3s}
+.envelope:hover{transform:translateY(-6px)}
+.envelope:before{content:'';position:absolute;inset:0;background:#f8c5d2;clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
+.envelope:after{content:'';position:absolute;inset:0;background:#edafc0;clip-path:polygon(0 0,50% 63%,100% 0)}
+.seal{position:absolute;z-index:2;left:50%;top:59%;transform:translate(-50%,-50%);font-size:32px;color:#a83e62;text-shadow:0 2px 3px #fff}
+.letter{background:#fffdf8;border:1px solid #f0c5cd;border-radius:6px;padding:32px clamp(20px,6vw,45px);text-align:left;box-shadow:0 15px 50px #a74d7020;margin:32px 0}
+.letter h2{font-size:32px;font-weight:normal}
+.letter[hidden],#surprise[hidden]{display:none}
+.reveal{animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.heart{position:fixed;bottom:-50px;color:#c76a8b;pointer-events:none;animation:float linear infinite;opacity:.25}
+@keyframes float{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+footer{margin-top:40px;font-size:13px;letter-spacing:2px}
+#surprise{font-size:26px;margin-top:24px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.heart{display:none}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main>
+  <small>Our First Monthsary · ♡</small>
+  <h1>Happy 1st Monthsary.</h1>
+  <p>Celebrating one whole month with you, my langlang.</p>
+  <button class="envelope" id="open" aria-label="Open your 1st monthsary letter" aria-expanded="false" aria-controls="letter"><span class="seal">♥</span></button>
+  <div id="hint">Tap the envelope to open our 1st monthsary letter</div>
+  <article class="letter" id="letter" hidden>
+    <small>A letter from my heart</small>
+    <h2>Hi, my langlang,</h2>
+    <p>Usa na gyud ta ka buwan nga pag-uban! Counting the four months we've been talking, murag daghan na kaayo tag naagian together. Gusto lang ko mo-pause kadiyot to celebrate us and remind you kung unsa ko ka happy nga naa ka sa akong kiliran.</p>
+    <p>Salamat kay ikaw ra gyud ka—for your patience, your kindness, imong mga gamay nga effort, ug sa tanang paagi nga imong gihimo nga special bisan ang mga ordinaryo nga adlaw. Thank you for the laughter, the comfort, and the love you've given me through it all.</p>
+    <p>Kabalo ko nga dili ta perpekto—upat na ka buwan tang nag-istorya ug pirme ta mag-away, usahay sa pinakagamay pa nga butang—pero ang naka-special nato kay bisan human sa matag lalis, we still choose each other. Gusto ko magpadayon ug grow uban nimo, ug magkat-on unsaon tika paghigugma og mas maayo every single day. Hinaot dili ka makalimot kung unsa ka ka special, unsa ka ka-deserving higugmaon, ug kung unsa ko ka proud nimo.</p>
+    <p>Even on the difficult days ug bisan human sa atong mga away, gusto ko makabalo ka nga importante kaayo ka nako ug kauban ta kanonay. I appreciate not just what you do for me, pero kung kinsa gyud ka as a person.</p>
+    <p>Here's to our first month—ug sa tanang mga buwan ug memories nga umaabot pa nato. Bisan kapila pa ta mag-away, if I could choose all over again, ikaw ug ikaw gihapon akong pilion.</p>
+    <p>Happy 1st monthsary, langlang ♡</p>
+    <p>From langlang ♡</p>
+    <div style="text-align:center">
+      <button id="more" aria-controls="surprise" aria-expanded="false">One more thing… ♥</button>
+      <div id="surprise" hidden>I love you. Today, tomorrow, and all the little moments in between. ♡</div>
+    </div>
+  </article>
+  <footer>MADE WITH LOVE, FOR OUR FIRST MONTH</footer>
+</main>
+<script>const letter=document.getElementById('letter'),open=document.getElementById('open');open.onclick=()=>{letter.hidden=false;letter.classList.add('reveal');open.setAttribute('aria-expanded','true');document.getElementById('hint').textContent='A little piece of my heart, for you.';letter.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};document.getElementById('more').onclick=function(){const s=document.getElementById('surprise');s.hidden=false;s.classList.add('reveal');this.setAttribute('aria-expanded','true');this.hidden=true};for(let i=0;i<18;i++){let h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.fontSize=12+Math.random()*25+'px';h.style.animationDuration=8+Math.random()*10+'s';h.style.animationDelay=-Math.random()*15+'s';document.getElementById('hearts').append(h)}</script>
+</body>
+</html>
